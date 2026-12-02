@@ -68,11 +68,12 @@ public class Agenda {
 		reescreverArquivo();
 	}
 	
-	public Contato excluirContato(int codigoContato) {
+	public Contato excluirContato(int codigoContato) throws FileNotFoundException{
 		Contato c = contatos.get(codigoContato);
 		if (c != null) {
 			contatos.remove(codigoContato);
 		}
+		reescreverArquivo();
 		return c;
 	}
 	
@@ -97,7 +98,7 @@ public class Agenda {
 			@SuppressWarnings("resource")
 			Scanner leitor = new Scanner(arquivo);
 			while (leitor.hasNext()) {
-				String linha = leitor.next(); // codigo;nome;telefone
+				String linha = leitor.nextLine(); // codigo;nome;telefone
 				String[] partes = linha.split(";"); 
 				Contato c = new Contato(Integer.parseInt(partes[0]), partes[1], partes[2]);
 				contatos.put(c.getCodigo(), c);
