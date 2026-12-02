@@ -35,6 +35,8 @@ public class Controle {
 			JOptionPane.showMessageDialog(null, "Nenhum arquivo selecionado. O programa será finalizado.", "Erro", JOptionPane.ERROR_MESSAGE);
 			return;
 		}
+		// Adicionado depois:
+		gerarRelatorio();
 		
 	}
 	
